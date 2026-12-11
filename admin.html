@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="ShopNest demonstration admin dashboard for local catalogue management."
+    />
+    <meta name="theme-color" content="#142A3D" />
+    <title>ShopNest Admin · Demo Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body>
+    <div class="admin-shell">
+      <aside class="sidebar" id="admin-sidebar">
+        <a class="brand" href="index.html" aria-label="ShopNest storefront">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span>SHOP<span>NEST</span><small>ADMIN PREVIEW</small></span>
+        </a>
+        <div class="sidebar-label">WORKSPACE</div>
+        <nav class="sidebar-nav" aria-label="Admin navigation">
+          <button type="button" class="nav-item is-active" data-view="overview" aria-current="page">
+            <span aria-hidden="true">▦</span> Overview
+          </button>
+          <button type="button" class="nav-item" data-view="products">
+            <span aria-hidden="true">◫</span> Products
+          </button>
+          <button type="button" class="nav-item" data-view="affiliate">
+            <span aria-hidden="true">↗</span> Affiliate links
+          </button>
+          <button type="button" class="nav-item" data-view="analytics">
+            <span aria-hidden="true">⌁</span> Analytics
+          </button>
+          <button type="button" class="nav-item" data-view="settings">
+            <span aria-hidden="true">⚙</span> Settings
+          </button>
+        </nav>
+        <div class="sidebar-bottom">
+          <span class="demo-indicator"></span>
+          <div><strong>Demo workspace</strong><small>Saved in this browser only</small></div>
+        </div>
+      </aside>
+
+      <div class="sidebar-scrim" id="sidebar-scrim"></div>
+      <main class="main-content">
+        <header class="topbar">
+          <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+          <div class="breadcrumb"><span>ShopNest</span><span aria-hidden="true">/</span><strong id="current-view-label">Overview</strong></div>
+          <a class="storefront-link" href="index.html" target="_blank" rel="noopener noreferrer">
+            View storefront <span aria-hidden="true">↗</span>
+          </a>
+        </header>
+
+        <div class="page-wrap">
+          <div class="admin-warning" role="note">
+            <span class="warning-icon" aria-hidden="true">!</span>
+            <div>
+              <strong>Prototype admin — not protected by a login</strong>
+              <p>Changes are stored in this browser only. Do not publish this dashboard or enter private credentials or sensitive information.</p>
+            </div>
+          </div>
+          <div class="notice" id="admin-notice" role="status" aria-live="polite" hidden></div>
+
+          <section class="view-panel is-visible" id="view-overview" data-panel="overview">
+            <div class="page-heading">
+              <div>
+                <p class="eyebrow">Good morning</p>
+                <h1>Dashboard overview</h1>
+                <p>Manage your sample catalogue and review clearly marked demonstration metrics.</p>
+              </div>
+              <button class="primary-button" type="button" data-open-product>
+                <span aria-hidden="true">＋</span> Add product
+              </button>
+            </div>
+            <div class="demo-banner">
+              <strong>Illustrative analytics only.</strong>
+              <span>Clicks and commission estimates below are sample values—not live network, payout or sales data.</span>
+            </div>
+            <div class="metric-grid">
+              <article class="metric-card">
+                <span class="metric-icon icon-products" aria-hidden="true">◫</span>
+                <p>Total products</p>
+                <strong id="metric-products">0</strong>
+                <small>Enabled and disabled listings</small>
+              </article>
+              <article class="metric-card">
+                <span class="metric-icon icon-categories" aria-hidden="true">▦</span>
+                <p>Categories</p>
+                <strong id="metric-categories">6</strong>
+                <small>Available category groups</small>
+              </article>
+              <article class="metric-card">
+                <span class="metric-icon icon-clicks" aria-hidden="true">↗</span>
+                <p>Affiliate clicks <span class="demo-tag">DEMO</span></p>
+                <strong>128</strong>
+                <small>Illustrative only · not tracked</small>
+              </article>
+              <article class="metric-card">
+                <span class="metric-icon icon-commission" aria-hidden="true">₦</span>
+                <p>Estimated commission <span class="demo-tag">DEMO</span></p>
+                <strong>NGN 12,450</strong>
+                <small>Fictional example · not payable</small>
+              </article>
+              <article class="metric-card">
+                <span class="metric-icon icon-commission" aria-hidden="true">$</span>
+                <p>Estimated commission <span class="demo-tag">DEMO</span></p>
+                <strong>USD 18.20</strong>
+                <small>Fictional example · not payable</small>
+              </article>
+            </div>
+
+            <div class="overview-grid">
+              <section class="surface-panel">
+                <div class="panel-heading">
+                  <div><h2>Recent products</h2><p>Your latest catalogue entries</p></div>
+                  <button class="quiet-button" type="button" data-navigate="products">Manage products <span aria-hidden="true">→</span></button>
+                </div>
+                <div class="recent-products" id="recent-products"></div>
+              </section>
+              <section class="surface-panel health-panel">
+                <div class="panel-heading"><div><h2>Store setup</h2><p>Prototype readiness</p></div></div>
+                <ul class="setup-list">
+                  <li><span class="setup-check">✓</span><span><strong>Catalogue management</strong><small>Local browser storage enabled</small></span><span class="setup-state">DEMO</span></li>
+                  <li><span class="setup-pending">○</span><span><strong>Affiliate networks</strong><small>Connect a real partner account</small></span><span class="setup-state is-pending">SETUP</span></li>
+                  <li><span class="setup-pending">○</span><span><strong>Secure admin access</strong><small>Requires a server-side login</small></span><span class="setup-state is-pending">SETUP</span></li>
+                </ul>
+              </section>
+            </div>
+          </section>
+
+          <section class="view-panel" id="view-products" data-panel="products" hidden>
+            <div class="page-heading">
+              <div>
+                <p class="eyebrow">Catalogue</p>
+                <h1>Product management</h1>
+                <p>Add, edit, publish or disable products in the local demonstration catalogue.</p>
+              </div>
+              <button class="primary-button" type="button" data-open-product>
+                <span aria-hidden="true">＋</span> Add product
+              </button>
+            </div>
+            <div class="demo-banner compact-banner">
+              <strong>Demo persistence.</strong>
+              <span>Products are saved to this browser’s localStorage. They are not sent to a server.</span>
+            </div>
+            <div class="table-toolbar">
+              <label class="table-search">
+                <span aria-hidden="true">⌕</span>
+                <input id="product-search" type="search" placeholder="Search products..." autocomplete="off" />
+              </label>
+              <label class="select-filter">
+                <span class="sr-only">Filter by category</span>
+                <select id="category-filter">
+                  <option value="All">All categories</option>
+                  <option>Fashion</option>
+                  <option>Beauty</option>
+                  <option>Electronics</option>
+                  <option>Home &amp; Living</option>
+                  <option>Digital Products</option>
+                  <option>International Deals</option>
+                </select>
+              </label>
+              <label class="select-filter">
+                <span class="sr-only">Filter by status</span>
+                <select id="status-filter">
+                  <option value="All">All statuses</option>
+                  <option value="Enabled">Enabled</option>
+                  <option value="Disabled">Disabled</option>
+                </select>
+              </label>
+            </div>
+            <div class="table-surface">
+              <div class="table-scroll">
+                <table class="product-table">
+                  <thead>
+                    <tr><th>Product</th><th>Category</th><th>Type</th><th>Price</th><th>Merchant</th><th>Status</th><th><span class="sr-only">Actions</span></th></tr>
+                  </thead>
+                  <tbody id="product-table-body"></tbody>
+                </table>
+              </div>
+              <div class="table-empty" id="table-empty" hidden>No products match those filters.</div>
+              <div class="table-footer"><span id="product-count">0 products</span><span>Changes are local to this browser</span></div>
+            </div>
+          </section>
+
+          <section class="view-panel" id="view-affiliate" data-panel="affiliate" hidden>
+            <div class="page-heading">
+              <div>
+                <p class="eyebrow">Partner links</p>
+                <h1>Affiliate link management</h1>
+                <p>Review and copy the outbound URLs saved with your demo products.</p>
+              </div>
+            </div>
+            <div class="demo-banner">
+              <strong>Sample click data only.</strong>
+              <span>All click totals are illustrations. No affiliate network is connected and these links do not confirm a sale.</span>
+            </div>
+            <div class="link-summary">
+              <div><span>Tracked links</span><strong id="link-count">0</strong></div>
+              <div><span>Demo outbound clicks</span><strong>128 <small>illustrative</small></strong></div>
+              <div><span>Confirmed referrals</span><strong>— <small>not connected</small></strong></div>
+            </div>
+            <section class="surface-panel link-panel">
+              <div class="panel-heading"><div><h2>Product links</h2><p>Demo URLs are placeholders. Replace them with approved affiliate links before launch.</p></div></div>
+              <div class="affiliate-link-list" id="affiliate-link-list"></div>
+            </section>
+          </section>
+
+          <section class="view-panel" id="view-analytics" data-panel="analytics" hidden>
+            <div class="page-heading">
+              <div>
+                <p class="eyebrow">Performance</p>
+                <h1>Analytics</h1>
+                <p>A visual example of the reports a real affiliate integration could provide.</p>
+              </div>
+            </div>
+            <div class="demo-banner">
+              <strong>DEMONSTRATION DATA — NOT LIVE ANALYTICS</strong>
+              <span>Sample clicks, conversion rate and commissions below are fictional and not reported by any merchant.</span>
+            </div>
+            <div class="analytics-summary">
+              <article class="surface-panel analytics-stat"><span>Illustrative outbound clicks</span><strong>128</strong><small>Example count only</small></article>
+              <article class="surface-panel analytics-stat"><span>Sample conversion rate</span><strong>3.8%</strong><small>Not based on confirmed sales</small></article>
+              <article class="surface-panel analytics-stat"><span>Commission estimate (NGN)</span><strong>NGN 12,450</strong><small>Fictional · not payable</small></article>
+              <article class="surface-panel analytics-stat"><span>Commission estimate (USD)</span><strong>USD 18.20</strong><small>Fictional · not payable</small></article>
+            </div>
+            <section class="surface-panel chart-panel">
+              <div class="panel-heading"><div><h2>Illustrative click activity</h2><p>Sample seven-day values · not connected to a network</p></div><span class="chart-legend"><i></i>Demo clicks</span></div>
+              <div class="chart" role="img" aria-label="Illustrative demo click counts across seven days">
+                <div class="chart-y-labels"><span>40</span><span>30</span><span>20</span><span>10</span><span>0</span></div>
+                <div class="chart-bars">
+                  <div class="chart-column"><span style="--bar:34%"></span><small>Mon</small></div>
+                  <div class="chart-column"><span style="--bar:52%"></span><small>Tue</small></div>
+                  <div class="chart-column"><span style="--bar:42%"></span><small>Wed</small></div>
+                  <div class="chart-column"><span style="--bar:78%"></span><small>Thu</small></div>
+                  <div class="chart-column"><span style="--bar:58%"></span><small>Fri</small></div>
+                  <div class="chart-column"><span style="--bar:92%"></span><small>Sat</small></div>
+                  <div class="chart-column"><span style="--bar:69%"></span><small>Sun</small></div>
+                </div>
+              </div>
+              <p class="chart-note">Connect an affiliate network or analytics provider to replace these illustrative values with reported data.</p>
+            </section>
+          </section>
+
+          <section class="view-panel" id="view-settings" data-panel="settings" hidden>
+            <div class="page-heading">
+              <div>
+                <p class="eyebrow">Workspace</p>
+                <h1>ShopNest settings</h1>
+                <p>Set demonstration branding and contact details for this browser.</p>
+              </div>
+            </div>
+            <div class="demo-banner">
+              <strong>Local preview settings.</strong>
+              <span>These values are not published to your storefront or sent to a server.</span>
+            </div>
+            <form class="settings-form surface-panel" id="settings-form">
+              <div class="panel-heading"><div><h2>Brand and contact</h2><p>Use business contact details only when you are ready to publish them.</p></div></div>
+              <div class="form-grid">
+                <label>Brand name<input name="brandName" type="text" maxlength="60" value="ShopNest" required /></label>
+                <label>Tagline<input name="tagline" type="text" maxlength="120" value="Discover. Shop. Save." required /></label>
+                <label>Support email<input name="supportEmail" type="email" maxlength="254" placeholder="support@example.com" /></label>
+                <label>Partner email<input name="partnerEmail" type="email" maxlength="254" placeholder="partners@example.com" /></label>
+              </div>
+              <div class="settings-actions">
+                <button class="primary-button" type="submit">Save local settings</button>
+                <button class="secondary-button" id="reset-demo" type="button">Reset demo data</button>
+              </div>
+              <p class="form-footnote">Do not store passwords, API keys, banking information or other secrets here.</p>
+            </form>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <dialog class="product-dialog" id="product-dialog" aria-labelledby="product-form-title">
+      <form class="product-form" id="product-form">
+        <div class="dialog-heading">
+          <div><p class="eyebrow">Catalogue editor</p><h2 id="product-form-title">Add a product</h2></div>
+          <button class="dialog-close" type="button" data-close-dialog aria-label="Close product editor">×</button>
+        </div>
+        <p class="dialog-demo-note">Demo only: product changes are stored locally in this browser.</p>
+        <input name="id" type="hidden" />
+        <div class="form-grid">
+          <label class="field-full">Product name<input name="title" type="text" maxlength="120" required /></label>
+          <label class="field-full">Description<textarea name="description" rows="3" maxlength="800" required></textarea></label>
+          <label>Price<input name="price" type="number" min="0" step="0.01" required /></label>
+          <label>Currency<select name="currency" required><option value="NGN">NGN</option><option value="USD">USD</option></select></label>
+          <label>Category<select name="category" required>
+            <option value="Fashion">Fashion</option><option value="Beauty">Beauty</option>
+            <option value="Electronics">Electronics</option><option value="Home & Living">Home &amp; Living</option>
+            <option value="Digital Products">Digital Products</option><option value="International Deals">International Deals</option>
+          </select></label>
+          <label>Product type<select name="productType" required><option value="physical">Physical</option><option value="digital">Digital</option></select></label>
+          <label>Merchant name<input name="merchant" type="text" maxlength="100" required /></label>
+          <label>Destination / availability<input name="destination" type="text" maxlength="120" placeholder="e.g. Nigeria" required /></label>
+          <label class="field-full">Affiliate purchase URL<input name="affiliateUrl" type="url" placeholder="https://merchant.example/product" required /></label>
+          <label class="field-full">Product image URL<input name="imageUrl" type="url" placeholder="https://example.com/image.jpg" /></label>
+          <label class="field-full upload-field">Or upload an image<input id="product-image-file" type="file" accept="image/jpeg,image/png,image/webp,image/gif" /><small>Image is resized in your browser and saved only in localStorage. Maximum source file: 5 MB.</small></label>
+          <div class="image-preview-wrap field-full"><img id="image-preview" alt="Selected product preview" hidden /><span id="image-preview-empty">No uploaded image selected</span></div>
+          <label class="check-field field-full"><input name="enabled" type="checkbox" checked /> Listing enabled on the demo storefront</label>
+        </div>
+        <div class="form-error" id="product-form-error" role="alert" hidden></div>
+        <div class="dialog-actions">
+          <button class="secondary-button" type="button" data-close-dialog>Cancel</button>
+          <button class="primary-button" type="submit">Save product</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="catalog-data.js"></script>
+    <script src="admin.js"></script>
+  </body>
+</html>
